@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoScanAI</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { color: #2e7d32; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 1rem; margin-top: 1rem; }
+    button { background: #2e7d32; color: #fff; border: 0; border-radius: 8px; padding: .6rem 1rem; cursor: pointer; font-size: 1rem; }
+    button:disabled { opacity: .5; cursor: default; }
+    img, video { max-width: 100%; border-radius: 8px; margin-top: .5rem; }
+    .tag { display: inline-block; padding: .15rem .6rem; border-radius: 999px; color: #fff; font-weight: 600; }
+    .recycle { background: #1565c0; } .reuse { background: #ef6c00; } .reduce { background: #6a1b9a; }
+    .error { color: #b00020; }
+    li { margin: .2rem 0; }
+  </style>
+</head>
+<body>
+  <h1>♻️ EcoScanAI</h1>
+  <p>Upload or capture a photo of a waste item to learn how to dispose of it.</p>
+
+  <div class="card">
+    <input type="file" id="file" accept="image/*" capture="environment" />
+    <button id="camBtn" type="button">Use camera</button>
+    <video id="video" autoplay playsinline hidden></video>
+    <button id="snapBtn" type="button" hidden>Take photo</button>
+    <canvas id="canvas" hidden></canvas>
+    <img id="preview" hidden alt="preview" />
+    <div><button id="go" disabled>Classify</button></div>
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h3>Your scans — <span id="points">0</span> points</h3>
+    <ul id="history"></ul>
+  </div>
+
+<script>
+let blob = null;
+const $ = (id) => document.getElementById(id);
+
+function setImage(b) {
+  blob = b;
+  $("preview").src = URL.createObjectURL(b);
+  $("preview").hidden = false;
+  $("go").disabled = false;
+}
+
+$("file").addEventListener("change", (e) => {
+  if (e.target.files[0]) setImage(e.target.files[0]);
+});
+
+// Live camera capture
+let stream = null;
+$("camBtn").addEventListener("click", async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    $("video").srcObject = stream;
+    $("video").hidden = false;
+    $("snapBtn").hidden = false;
+  } catch (err) {
+    $("result").innerHTML = `<p class="error">Camera not available: ${err.message}</p>`;
+  }
+});
+$("snapBtn").addEventListener("click", () => {
+  const v = $("video"), c = $("canvas");
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0);
+  c.toBlob((b) => setImage(b), "image/jpeg", 0.9);
+  stream.getTracks().forEach((t) => t.stop());
+  $("video").hidden = true; $("snapBtn").hidden = true;
+});
+
+$("go").addEventListener("click", async () => {
+  $("go").disabled = true;
+  $("result").textContent = "Analysing…";
+  const form = new FormData();
+  form.append("file", blob, "waste.jpg");
+  try {
+    const res = await fetch("/classify", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Request failed");
+    const ideas = (data.reuse_ideas || []).map((i) => `<li>${esc(i)}</li>`).join("");
+    $("result").innerHTML = `
+      <h3>${esc(data.item)} <span class="tag ${esc(data.category)}">${esc(data.category)}</span></h3>
+      <p><b>Bin:</b> ${esc(data.bin)}</p>
+      <p>${esc(data.instructions)}</p>
+      ${ideas ? `<b>Reuse ideas</b><ul>${ideas}</ul>` : ""}`;
+    loadHistory();
+  } catch (err) {
+    $("result").innerHTML = `<p class="error">${esc(err.message)}</p>`;
+  }
+  $("go").disabled = false;
+});
+
+// Escape text before putting it in HTML (model output is untrusted)
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function loadHistory() {
+  const data = await (await fetch("/history")).json();
+  $("points").textContent = data.points;
+  $("history").innerHTML = data.scans
+    .map((s) => `<li>${esc(s.item)} — ${esc(s.category)} (${esc(s.bin)})</li>`)
+    .join("");
+}
+loadHistory();
+</script>
+</body>
+</html>
