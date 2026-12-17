@@ -1,0 +1,8 @@
+{
+  "_note": "Rough, illustrative kg CO2e avoided per item. Edit freely, and replace with properly sourced figures if you need accuracy.",
+  "materials": {
+    "plastic": 0.10, "paper": 0.05, "cardboard": 0.08, "glass": 0.15, "metal": 0.25,
+    "organic": 0.04, "e-waste": 0.50, "textile": 0.30, "hazardous": 0.0, "other": 0.02
+  },
+  "category_multiplier": {"recycle": 1.0, "reuse": 1.5, "reduce": 0.5}
+}

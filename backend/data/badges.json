@@ -1,0 +1,9 @@
+[
+  {"id": "first_scan", "name": "First Step",     "icon": "🌱", "description": "Scan your first item",          "metric": "total_items",   "threshold": 1},
+  {"id": "ten_items",  "name": "Sorting Pro",    "icon": "🧹", "description": "Scan 10 items",                 "metric": "total_items",   "threshold": 10},
+  {"id": "recycler",   "name": "Recycler",       "icon": "♻️", "description": "Recycle 5 items",               "metric": "recycle_count", "threshold": 5},
+  {"id": "upcycler",   "name": "Upcycler",       "icon": "🔧", "description": "Find reuse ideas for 5 items",  "metric": "reuse_count",   "threshold": 5},
+  {"id": "minimalist", "name": "Minimalist",     "icon": "🌍", "description": "Get 3 'reduce' suggestions",    "metric": "reduce_count",  "threshold": 3},
+  {"id": "carbon",     "name": "Carbon Saver",   "icon": "💨", "description": "Save about 1 kg of CO₂e",       "metric": "co2_saved",     "threshold": 1},
+  {"id": "champion",   "name": "Eco Champion",   "icon": "🏆", "description": "Scan 50 items",                 "metric": "total_items",   "threshold": 50}
+]

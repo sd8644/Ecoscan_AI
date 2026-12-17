@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoScanAI · Log in</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <button class="theme-fab" type="button" onclick="toggleTheme()" title="Toggle light/dark">🌓</button>
+  <div class="auth">
+    <section class="auth-hero">
+      <span class="float" style="top:10%;left:8%">♻️</span>
+      <span class="float" style="top:62%;left:78%;animation-delay:-2s">🌍</span>
+      <span class="float" style="top:80%;left:14%;animation-delay:-4s">🌱</span>
+      <span class="float" style="top:18%;left:70%;animation-delay:-1s">🧴</span>
+      <span class="float" style="top:45%;left:45%;animation-delay:-3s;font-size:1.8rem">📦</span>
+      <h1>♻️ EcoScanAI</h1>
+      <p>Snap it. Sort it. Save the planet.</p>
+      <div class="glass fact" id="fact">Sorting waste at home makes recycling far more effective.</div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="card auth-card">
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="tabLogin" type="button" role="tab">Log in</button>
+          <button class="tab" id="tabSignup" type="button" role="tab">Sign up</button>
+        </div>
+        <h2 id="title">Welcome back 👋</h2>
+        <small id="subtitle">Log in to continue your eco journey.</small>
+
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="pw">
+              <input id="password" type="password" autocomplete="current-password" required />
+              <button type="button" id="showPw">Show</button>
+            </div>
+          </div>
+          <p class="hint" id="hint" hidden>Username: 3–30 letters, numbers, _ . or -. Password: at least 6 characters.</p>
+          <p class="error" id="error" role="alert" hidden></p>
+          <button type="submit" id="submit">Log in</button>
+        </form>
+      </div>
+    </section>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

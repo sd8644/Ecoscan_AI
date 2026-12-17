@@ -1,0 +1,7 @@
+[
+  {"name": "Seedling", "icon": "🌱", "min_points": 0},
+  {"name": "Sprout",   "icon": "🌿", "min_points": 50},
+  {"name": "Sapling",  "icon": "🪴", "min_points": 150},
+  {"name": "Tree",     "icon": "🌳", "min_points": 400},
+  {"name": "Forest",   "icon": "🌲", "min_points": 1000}
+]
